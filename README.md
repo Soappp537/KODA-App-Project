@@ -59,10 +59,6 @@ To generate a release APK for distribution:
 
 A pre-built APK may also be available under this repository's [Releases](../../releases) page.
 
-## License
-
-*(Add your preferred license here — e.g., MIT, or "All rights reserved" if this is meant to stay unlicensed for now.)*
-
 ## Acknowledgments
 
 Developed as a capstone thesis project. See the full thesis paper for detailed methodology, system design, and testing results.
