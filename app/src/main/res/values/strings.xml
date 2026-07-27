@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">KODA App</string>
+    <!-- Add this line to define the title_activity_child_homescreen string resource -->
+    <string name="title_activity_Child_homescreen">Child Home Screen</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="accessibility_service_description">User must grant this permission to monitor the childs app</string>
+
+    <string name="channel_name">Counter Channel</string>
+    <string name="channel_description">Channel for displaying counter notifications</string>
+    <string name="notification_channel_name">Notification</string>
+    <string name="title_activity_login21111">LoginActivity21111</string>
+    <string name="prompt_email">Email</string>
+    <string name="prompt_password">Password</string>
+    <string name="action_sign_in">Sign in or register</string>
+    <string name="action_sign_in_short">Sign in</string>
+    <string name="welcome">"Welcome !"</string>
+    <string name="invalid_username">Not a valid username</string>
+    <string name="invalid_password">Password must be >5 characters</string>
+    <string name="login_failed">"Login failed"</string>
+    <string name="title_greetings_for_KODA">Hi! Welcome to KODA</string>
+    <string name="invalid_url">Invalid URL</string>
+    <string name="error_searching_keyword">Error searching keyword in Firestore</string>
+    <string name="log_out">Log Out</string>
+    <string name="log_out_confirmation">Are you sure you want to log out?</string>
+    <string name="yes">Yes</string>
+    <string name="parent_name">Parent Name: %s</string>
+    <string name="id_format">Parent ID: \n%s</string>
+    <string name="no">No</string>
+    <string name="delete_account">Delete Account?</string>
+    <string name="delete_account_confirmation">Are you sure you want to delete this account?</string>
+</resources>

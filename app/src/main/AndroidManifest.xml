@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.QUERY_USAGE_STATS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Test Foreground permissions   -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <!--<uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE"
+        tools:ignore="ProtectedPermissions" />-->
+    <!-- Test ends   -->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KODAApplication"
+        tools:targetApi="31">
+        <activity
+            android:name=".Activities.KeywordFiltering"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.ActivityPermissions"
+            android:exported="false">
+        </activity>
+
+        <receiver
+            android:name=".Receiver.MyDeviceAdminReceiver"
+            android:exported="true"
+            android:label="Allow Koda to lock the device"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.DEVICE_ADMIN_DISABLED" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".Activities.getChildApps"
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".Activities.MyAccountActivity"
+            android:exported="false"
+            android:theme="@style/Theme.KODAApplication" />
+        <activity
+            android:name=".Activities.AppListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.pageForWebFiltering"
+            android:exported="false" />
+        <!--
+        <activity
+            android:name=".AppList"
+            android:exported="false" />
+        -->
+        <activity
+            android:name=".Activities.ChildDetails"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.addChildInfo"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Activities.mainScreen"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.Childscreen"
+            android:exported="false"
+            android:label="@string/title_activity_Child_homescreen"
+            android:parentActivityName=".Activities.MainActivity"
+            android:screenOrientation="fullSensor"
+            tools:ignore="DiscouragedApi">
+            <!--<intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>-->
+        </activity>
+        <activity
+            android:name=".Activities.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".Activities.SignupActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.MainActivity"
+            android:exported="false"> <!-- originally true -->
+        </activity>
+        <activity
+            android:name=".Activities.BlockedActivity"
+            android:exported="false"
+            android:label="Blocked Screen"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <!--<activity
+            android:name=".Activities.LockedActivity"
+            android:exported="false"
+            android:label="Locked Screen"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />-->
+        <service android:name=".Services.ChildMainService"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Monitors the child's device in the background to enforce parent-configured app locks and content filtering." />
+        </service>
+        <service
+            android:name=".Services.ChildAppInterceptorService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+    </application>
+
+</manifest>
